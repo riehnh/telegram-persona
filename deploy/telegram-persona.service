@@ -1,0 +1,22 @@
+[Unit]
+Description=Telegram Persona bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=telegram-persona
+StateDirectoryMode=0700
+WorkingDirectory=/opt/telegram-persona
+ExecStart=/opt/telegram-persona/.venv/bin/python /opt/telegram-persona/persona_bot.py --no-browser --data-dir /var/lib/telegram-persona
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+[Install]
+WantedBy=multi-user.target

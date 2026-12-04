@@ -12,8 +12,8 @@ python3 -m venv .venv
 
 | Windows (PowerShell) | Ubuntu |
 | --- | --- |
-| `\.venv\Scripts\python.exe -m pip install -r requirements.txt` | `./.venv/bin/python -m pip install -r requirements.txt` |
-| `\.venv\Scripts\python.exe persona_bot.py` | `./.venv/bin/python persona_bot.py` |
+| `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` | `./.venv/bin/python -m pip install -r requirements.txt` |
+| `.\.venv\Scripts\python.exe persona_bot.py` | `./.venv/bin/python persona_bot.py` |
 
 Откройте [локальную панель](http://127.0.0.1:8765/). На Ubuntu при отсутствии команды `venv` установите пакет `python3-venv`.
 
@@ -49,8 +49,8 @@ ssh -N -L 8765:127.0.0.1:8765 user@your-server
 ## Сборка для Windows
 
 ```powershell
-\.venv\Scripts\python.exe -m pip install pyinstaller
-\.venv\Scripts\python.exe -m PyInstaller --onefile --collect-data tzdata --name TelegramPersona persona_bot.py
+.\.venv\Scripts\python.exe -m pip install pyinstaller
+.\.venv\Scripts\python.exe -m PyInstaller --onefile --collect-data tzdata --name TelegramPersona persona_bot.py
 ```
 
 Исполняемый файл находится в `dist`. Приложение хранит настройки в SQLite в каталоге данных, путь можно переопределить флагом `--data-dir`.
